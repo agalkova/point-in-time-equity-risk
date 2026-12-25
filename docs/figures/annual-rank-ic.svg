@@ -289,26 +289,26 @@ L 541.125 219.477273
    </g>
    <g id="legend_1">
     <g id="patch_19">
-     <path d="M 45.63 53.229929 
-L 63.63 53.229929 
-L 63.63 46.229929 
-L 45.63 46.229929 
+     <path d="M 50.625 76.538437 
+L 68.625 76.538437 
+L 68.625 69.538437 
+L 50.625 69.538437 
 z
 " style="fill: #0b5dc4"/>
     </g>
     <g id="text_16">
-     <text style="font-size: 10px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: start" x="71.63" y="53.229929" transform="rotate(-0 71.63 53.229929)">S&amp;P 500</text>
+     <text style="font-size: 10px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: start" x="76.625" y="76.538437" transform="rotate(-0 76.625 76.538437)">S&amp;P 500</text>
     </g>
     <g id="patch_20">
-     <path d="M 134.072188 53.229929 
-L 152.072188 53.229929 
-L 152.072188 46.229929 
-L 134.072188 46.229929 
+     <path d="M 50.625 91.539219 
+L 68.625 91.539219 
+L 68.625 84.539219 
+L 50.625 84.539219 
 z
 " style="fill: #d9631e"/>
     </g>
     <g id="text_17">
-     <text style="font-size: 10px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: start" x="160.072188" y="53.229929" transform="rotate(-0 160.072188 53.229929)">S&amp;P 400</text>
+     <text style="font-size: 10px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: start" x="76.625" y="91.539219" transform="rotate(-0 76.625 91.539219)">S&amp;P 400</text>
     </g>
    </g>
   </g>
