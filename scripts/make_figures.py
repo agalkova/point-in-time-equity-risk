@@ -196,7 +196,10 @@ def annual_figure(
     axis.tick_params(axis="x", length=0)
     axis.set_ylim(0, 0.32)
     axis.set_ylabel("Mean daily rank IC")
-    axis.legend(loc="lower left", ncol=2, bbox_to_anchor=(-0.01, 0.99))
+    if narrow:
+        axis.legend(loc="lower left", ncol=2, bbox_to_anchor=(-0.01, 0.99))
+    else:
+        axis.legend(loc="upper left", bbox_to_anchor=(0, 1.02))
     fs.header(
         fig,
         2,

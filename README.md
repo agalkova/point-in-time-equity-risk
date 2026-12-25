@@ -92,15 +92,15 @@ history is a pinned public reconstruction rather than licensed official index hi
 Realized drawdown rates increase monotonically across predicted-risk deciles in both the S&P 500
 holdout and the independent S&P 400 replication.
 
-![Realized drawdown event rate by predicted-risk decile in the S&P 500 and S&P 400](docs/figures/readme_decile_transfer.png)
+![Realized drawdown event rate by predicted-risk decile in the S&P 500 and S&P 400](docs/figures/decile-event-rates.svg)
 
 The cross-sectional ranking remains positive in every out-of-time year for both universes, although
 its strength varies with the market environment.
 
-![Annual mean daily rank IC in the S&P 500 and S&P 400](docs/figures/readme_annual_transfer.png)
+![Annual mean daily rank IC in the S&P 500 and S&P 400](docs/figures/annual-rank-ic.svg)
 
-`scripts/make_figures.py` redraws these two figures as SVG from the result tables and saves the
-summary data behind them in `docs/figures/data/`.
+`python scripts/make_figures.py` redraws both figures from the summary tables in
+[`docs/figures/data/`](docs/figures/data/).
 
 Full results:
 
