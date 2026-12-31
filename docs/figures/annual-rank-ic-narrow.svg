@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg role="img" aria-label="Mean daily rank IC by year. The risk ranking's mean daily rank IC is above zero in every test year from 2020 to 2026 in both indexes, ranging from about 0.09 to 0.30." xmlns:xlink="http://www.w3.org/1999/xlink" width="255pt" height="291.428571pt" viewBox="0 0 255 291.428571" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg role="img" aria-label="Mean daily rank IC by year. Annual mean daily rank IC across the two indexes ranges from 0.09 to 0.30 over 2020–2026." xmlns:xlink="http://www.w3.org/1999/xlink" width="255pt" height="291.428571pt" viewBox="0 0 255 291.428571" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <title>Mean daily rank IC by year</title>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
     <dc:title>Mean daily rank IC by year</dc:title>
-    <dc:description>The risk ranking's mean daily rank IC is above zero in every test year from 2020 to 2026 in both indexes, ranging from about 0.09 to 0.30.</dc:description>
+    <dc:description>Annual mean daily rank IC across the two indexes ranges from 0.09 to 0.30 over 2020–2026.</dc:description>
     <dc:format>image/svg+xml</dc:format>
    </cc:Work>
   </rdf:RDF>
@@ -92,68 +92,68 @@ L 244.8 250.628571
     </g>
     <g id="ytick_2">
      <g id="line2d_10">
-      <path d="M 38.25 223.307143 
-L 244.8 223.307143 
+      <path d="M 38.25 222.51183 
+L 244.8 222.51183 
 " clip-path="url(#pa09334da1f)" style="fill: none; stroke-dasharray: 0.8,1.6; stroke-dashoffset: 0; stroke: #dcd8cc; stroke-width: 0.8"/>
      </g>
      <g id="line2d_11"/>
      <g id="text_9">
-      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="226.91603" transform="rotate(-0 34.75 226.91603)">0.05</text>
+      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="226.120717" transform="rotate(-0 34.75 226.120717)">0.05</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_12">
-      <path d="M 38.25 195.985714 
-L 244.8 195.985714 
+      <path d="M 38.25 194.395088 
+L 244.8 194.395088 
 " clip-path="url(#pa09334da1f)" style="fill: none; stroke-dasharray: 0.8,1.6; stroke-dashoffset: 0; stroke: #dcd8cc; stroke-width: 0.8"/>
      </g>
      <g id="line2d_13"/>
      <g id="text_10">
-      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="199.594601" transform="rotate(-0 34.75 199.594601)">0.10</text>
+      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="198.003975" transform="rotate(-0 34.75 198.003975)">0.10</text>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_14">
-      <path d="M 38.25 168.664286 
-L 244.8 168.664286 
+      <path d="M 38.25 166.278347 
+L 244.8 166.278347 
 " clip-path="url(#pa09334da1f)" style="fill: none; stroke-dasharray: 0.8,1.6; stroke-dashoffset: 0; stroke: #dcd8cc; stroke-width: 0.8"/>
      </g>
      <g id="line2d_15"/>
      <g id="text_11">
-      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="172.273172" transform="rotate(-0 34.75 172.273172)">0.15</text>
+      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="169.887233" transform="rotate(-0 34.75 169.887233)">0.15</text>
      </g>
     </g>
     <g id="ytick_5">
      <g id="line2d_16">
-      <path d="M 38.25 141.342857 
-L 244.8 141.342857 
+      <path d="M 38.25 138.161605 
+L 244.8 138.161605 
 " clip-path="url(#pa09334da1f)" style="fill: none; stroke-dasharray: 0.8,1.6; stroke-dashoffset: 0; stroke: #dcd8cc; stroke-width: 0.8"/>
      </g>
      <g id="line2d_17"/>
      <g id="text_12">
-      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="144.951744" transform="rotate(-0 34.75 144.951744)">0.20</text>
+      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="141.770492" transform="rotate(-0 34.75 141.770492)">0.20</text>
      </g>
     </g>
     <g id="ytick_6">
      <g id="line2d_18">
-      <path d="M 38.25 114.021429 
-L 244.8 114.021429 
+      <path d="M 38.25 110.044864 
+L 244.8 110.044864 
 " clip-path="url(#pa09334da1f)" style="fill: none; stroke-dasharray: 0.8,1.6; stroke-dashoffset: 0; stroke: #dcd8cc; stroke-width: 0.8"/>
      </g>
      <g id="line2d_19"/>
      <g id="text_13">
-      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="117.630315" transform="rotate(-0 34.75 117.630315)">0.25</text>
+      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="113.65375" transform="rotate(-0 34.75 113.65375)">0.25</text>
      </g>
     </g>
     <g id="ytick_7">
      <g id="line2d_20">
-      <path d="M 38.25 86.7 
-L 244.8 86.7 
+      <path d="M 38.25 81.928122 
+L 244.8 81.928122 
 " clip-path="url(#pa09334da1f)" style="fill: none; stroke-dasharray: 0.8,1.6; stroke-dashoffset: 0; stroke: #dcd8cc; stroke-width: 0.8"/>
      </g>
      <g id="line2d_21"/>
      <g id="text_14">
-      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="90.308887" transform="rotate(-0 34.75 90.308887)">0.30</text>
+      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b7b87" x="34.75" y="85.537009" transform="rotate(-0 34.75 85.537009)">0.30</text>
      </g>
     </g>
     <g id="text_15">
@@ -163,112 +163,112 @@ L 244.8 86.7
    <g id="patch_3">
     <path d="M 47.638636 250.628571 
 L 57.653182 250.628571 
-L 57.653182 181.998938 
-L 47.638636 181.998938 
+L 57.653182 180.001164 
+L 47.638636 180.001164 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #0b5dc4"/>
    </g>
    <g id="patch_4">
     <path d="M 75.456818 250.628571 
 L 85.471364 250.628571 
-L 85.471364 181.304632 
-L 75.456818 181.304632 
+L 85.471364 179.286647 
+L 75.456818 179.286647 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #0b5dc4"/>
    </g>
    <g id="patch_5">
     <path d="M 103.275 250.628571 
 L 113.289545 250.628571 
-L 113.289545 88.808461 
-L 103.275 88.808461 
+L 113.289545 84.097959 
+L 103.275 84.097959 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #0b5dc4"/>
    </g>
    <g id="patch_6">
     <path d="M 131.093182 250.628571 
 L 141.107727 250.628571 
-L 141.107727 141.492079 
-L 131.093182 141.492079 
+L 141.107727 138.315171 
+L 131.093182 138.315171 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #0b5dc4"/>
    </g>
    <g id="patch_7">
     <path d="M 158.911364 250.628571 
 L 168.925909 250.628571 
-L 168.925909 139.981306 
-L 158.911364 139.981306 
+L 168.925909 136.76042 
+L 158.911364 136.76042 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #0b5dc4"/>
    </g>
    <g id="patch_8">
     <path d="M 186.729545 250.628571 
 L 196.744091 250.628571 
-L 196.744091 164.012108 
-L 186.729545 164.012108 
+L 196.744091 161.490746 
+L 186.729545 161.490746 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #0b5dc4"/>
    </g>
    <g id="patch_9">
     <path d="M 214.547727 250.628571 
 L 224.562273 250.628571 
-L 224.562273 172.809932 
-L 214.547727 172.809932 
+L 224.562273 170.54467 
+L 214.547727 170.54467 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #0b5dc4"/>
    </g>
    <g id="patch_10">
     <path d="M 58.487727 250.628571 
 L 68.502273 250.628571 
-L 68.502273 183.659343 
-L 58.487727 183.659343 
+L 68.502273 181.709902 
+L 58.487727 181.709902 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #d9631e"/>
    </g>
    <g id="patch_11">
     <path d="M 86.305909 250.628571 
 L 96.320455 250.628571 
-L 96.320455 145.924063 
-L 86.305909 145.924063 
+L 96.320455 142.876168 
+L 86.305909 142.876168 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #d9631e"/>
    </g>
    <g id="patch_12">
     <path d="M 114.124091 250.628571 
 L 124.138636 250.628571 
-L 124.138636 107.702217 
-L 114.124091 107.702217 
+L 124.138636 103.541703 
+L 114.124091 103.541703 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #d9631e"/>
    </g>
    <g id="patch_13">
     <path d="M 141.942273 250.628571 
 L 151.956818 250.628571 
-L 151.956818 171.326722 
-L 141.942273 171.326722 
+L 151.956818 169.018286 
+L 141.942273 169.018286 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #d9631e"/>
    </g>
    <g id="patch_14">
     <path d="M 169.760455 250.628571 
 L 179.775 250.628571 
-L 179.775 130.178533 
-L 169.760455 130.178533 
+L 179.775 126.672293 
+L 169.760455 126.672293 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #d9631e"/>
    </g>
    <g id="patch_15">
     <path d="M 197.578636 250.628571 
 L 207.593182 250.628571 
-L 207.593182 200.567069 
-L 197.578636 200.567069 
+L 207.593182 199.109804 
+L 197.578636 199.109804 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #d9631e"/>
    </g>
    <g id="patch_16">
     <path d="M 225.396818 250.628571 
 L 235.411364 250.628571 
-L 235.411364 109.520707 
-L 225.396818 109.520707 
+L 235.411364 105.413128 
+L 225.396818 105.413128 
 z
 " clip-path="url(#pa09334da1f)" style="fill: #d9631e"/>
    </g>

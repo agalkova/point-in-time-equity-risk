@@ -2,8 +2,8 @@
 
 Uses the tracked summary tables in docs/figures/data/ and saves the figures as
 SVG in docs/figures/ (a wide and a narrow version, drawn at the pixel width
-where it is shown). When the untracked replication outputs are available, it
-rebuilds the summaries from those files first.
+where it is shown). Pass --rebuild-tables to refresh the published tables
+from the local replication outputs before drawing.
 
     python scripts/make_figures.py
 """
@@ -41,18 +41,22 @@ UNIVERSES = {
 }
 
 
-def build_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
+def load_tables(*, rebuild: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Decile event rates, overall event rate and annual rank IC for each universe."""
     data = OUT / "data"
     decile_path = data / "decile_event_rates.csv"
     annual_path = data / "annual_rank_ic.csv"
+    if not rebuild:
+        return pd.read_csv(decile_path), pd.read_csv(annual_path)
+
     source_paths = [
         TABLES / spec[key]
         for spec in UNIVERSES.values()
         for key in ("predictions", "annual")
     ]
-    if not all(path.exists() for path in source_paths):
-        return pd.read_csv(decile_path), pd.read_csv(annual_path)
+    missing = [str(path) for path in source_paths if not path.is_file()]
+    if missing:
+        raise FileNotFoundError("Missing replication outputs:\n" + "\n".join(missing))
 
     sys.path.insert(0, str(ROOT / "src"))
     from risk_managed_momentum.evaluation.ranking import decile_table
@@ -194,7 +198,6 @@ def annual_figure(
         else [f"'{str(y)[2:]}" + ("*" if y == years[-1] else "") for y in years],
     )
     axis.tick_params(axis="x", length=0)
-    axis.set_ylim(0, 0.32)
     axis.set_ylabel("Mean daily rank IC")
     if narrow:
         axis.legend(loc="lower left", ncol=2, bbox_to_anchor=(-0.01, 0.99))
@@ -211,17 +214,22 @@ def annual_figure(
     )
     fs.source(fig, "docs/figures/data/annual_rank_ic.csv", narrow)
     name = "annual-rank-ic" + fs.suffix()
+    values = annual["mean_daily_rank_ic"]
     fs.save(
         fig,
         out / f"{name}.svg",
         "Mean daily rank IC by year",
-        "The risk ranking's mean daily rank IC is above zero in every test year from 2020 to 2026 in both "
-        "indexes, ranging from about 0.09 to 0.30.",
+        f"Annual mean daily rank IC across the two indexes ranges from {values.min():.2f} "
+        f"to {values.max():.2f} over {years[0]}–{years[-1]}.",
     )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--rebuild-tables", action="store_true",
+        help="replace the published tables using both indexes' local replication outputs",
+    )
     parser.add_argument(
         "--plain",
         type=Path,
@@ -233,7 +241,10 @@ def main() -> None:
     if args.plain:
         fs.PLAIN = True
         out = args.plain
-    deciles, annual = build_tables()
+    try:
+        deciles, annual = load_tables(rebuild=args.rebuild_tables)
+    except FileNotFoundError as error:
+        parser.exit(1, f"{error}\n")
     variants = ("wide", "mid", "narrow") if args.plain else ("wide", "narrow")
     for variant in variants:
         fs.VARIANT = variant
