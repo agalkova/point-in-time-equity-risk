@@ -28,7 +28,7 @@ make demo
 `make demo` writes a local demonstration report to `reports/example/`. Synthetic metrics are not
 research evidence.
 
-Equivalent commands without `make`:
+### Install and check without `make`
 
 ```bash
 python3 -m venv .venv
