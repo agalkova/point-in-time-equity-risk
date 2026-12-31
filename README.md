@@ -100,7 +100,9 @@ its strength varies with the market environment.
 ![Annual mean daily rank IC in the S&P 500 and S&P 400](docs/figures/annual-rank-ic.svg)
 
 `python scripts/make_figures.py` redraws both figures from the summary tables in
-[`docs/figures/data/`](docs/figures/data/).
+[`docs/figures/data/`](docs/figures/data/). To update those tables first, run
+`python scripts/make_figures.py --rebuild-tables` with the prediction and annual
+results for both indexes in `reports/tables/`.
 
 Full results:
 
