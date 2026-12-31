@@ -5,15 +5,42 @@
 This project asks a practical question: **after a stock rises quickly, can we identify which stocks
 are most likely to suffer a large decline next?**
 
-This repository contains a research pipeline that uses price, trading volume, index membership, and SEC financial
-statements to estimate the risk of a stock losing at least 15% during the next 40 trading days. The
+The main study uses price, trading volume, and historical index membership to estimate the risk
+of a stock losing at least 15% during the next 40 trading days. The
 model does not try to predict an exact future price. It ranks stocks from lower to higher drawdown
 risk, where a drawdown is a decline from the price observed when the prediction is made.
 
 Identifying that risk before a decline could help investors review vulnerable positions, size
 exposure more carefully, and decide when additional risk controls may be warranted.
 
-## Start here: primary end-to-end path
+## Quick start
+
+Run the public demo from a fresh checkout with Python 3.12 or newer. It uses the synthetic data
+included in the repo and needs no API keys.
+
+```bash
+make install
+make verify
+make demo
+```
+
+`make verify` runs lint checks, all tests, the public-repository audit, and the synthetic pipeline.
+`make demo` writes a local demonstration report to `reports/example/`. Synthetic metrics are not
+research evidence.
+
+Equivalent commands without `make`:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m pip install -e . --no-deps
+python -m unittest discover -s tests -v
+python scripts/verify_public_repo.py
+python scripts/run_example_pipeline.py --check
+```
+
+## Reproducing the main study
 
 The primary study has one configuration, one entry point, and one result report:
 
@@ -29,8 +56,8 @@ With the local source data described in the data guide, run:
 python scripts/run_modern_replication.py
 ```
 
-The S&P 400 and SEC studies are supporting transfer and data-engineering checks. They do not change
-the primary model or replace its result.
+The headline S&P 500 model uses market data. The S&P 400 study tests the same model on a
+different universe, and a separate SEC study tests what happens when financial statements are added.
 
 ## What the project does
 
@@ -132,6 +159,20 @@ The pipeline uses permanent SEC CIK identifiers where accounting data is involve
 aliases for market data. Membership changes are effective only from their recorded dates. Filings
 become available on the SEC filing date, not the fiscal period end. Ambiguous joins fail closed.
 
+### A filing-date example
+
+In the [filing join test](tests/test_sec_fundamental_panel.py#L37-L60), a company's fiscal year
+ends on December 31, 2019. It files its statement on February 15, 2020.
+
+| Signal date | What the join returns |
+| --- | --- |
+| February 1, 2020 | No filing. The fiscal year has ended, but the statement hasn't been filed yet. |
+| March 1, 2020 | The February 15 filing. It was public by the signal date. |
+| January 1, 2022 | No filing. Even the newer February 15, 2021 filing exceeds the test's 300-day limit. |
+
+The [join](src/risk_managed_momentum/features/sec_fundamentals.py#L92) looks up filings by SEC
+company ID and checks their filing dates against the signal date.
+
 ## Research controls
 
 - Point-in-time S&P 500, Nasdaq-100, and S&P 400 membership panels
@@ -145,7 +186,8 @@ become available on the SEC filing date, not the fiscal period end. Ambiguous jo
 - Automated tests for feature timing, membership timing, outcome integrity, filing timing, and
   operational idempotency
 
-The test suite currently contains 84 tests. The SEC panel has 98.33% point-in-time issuer coverage,
+The [CI workflow](https://github.com/agalkova/point-in-time-equity-risk/actions/workflows/tests.yml)
+runs the full test suite. The SEC panel has 98.33% point-in-time issuer coverage,
 97.37% fresh-filing coverage, and zero filings joined before their public date.
 
 ## Repository structure
@@ -167,33 +209,6 @@ The public repository contains a deterministic synthetic dataset for schema and 
 The [code map](docs/CODE_MAP.md) identifies the short primary path behind the headline S&P 500
 result and the unchanged S&P 400 transfer test. Superseded experiments are catalogued separately in
 the [research archive](archive/README.md).
-
-## Quick start
-
-Python 3.12 or newer is required. The lock file records the exact environment used for the public
-verification run.
-
-```bash
-make install
-make verify
-make demo
-```
-
-`make verify` runs lint checks, all tests, the public-repository audit, and the synthetic pipeline.
-`make demo` writes a local demonstration report to `reports/example/`. Synthetic metrics are not
-research evidence.
-
-Equivalent commands without `make`:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-lock.txt
-python -m pip install -e . --no-deps
-python -m unittest discover -s tests -v
-python scripts/verify_public_repo.py
-python scripts/run_example_pipeline.py --check
-```
 
 ## Reproducing the SEC fundamental study
 
