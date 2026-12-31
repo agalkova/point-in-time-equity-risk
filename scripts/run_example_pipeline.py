@@ -20,6 +20,17 @@ OUTPUT_PATH = PROJECT_ROOT / "reports/example/synthetic_demo_summary.json"
 REQUIRED_COLUMNS = {"date", "ticker", "open", "high", "low", "close", "volume", "source"}
 
 
+def split_example(
+    frame: pd.DataFrame, price_dates: pd.DatetimeIndex, horizon: int
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    split_date = frame["date"].quantile(0.70)
+    test = frame[frame["date"].gt(split_date)]
+    # Labels count forward on the full price calendar, including days with no eligible rows.
+    label_end = price_dates.to_series().shift(-horizon)
+    train = frame[frame["date"].map(label_end).lt(test["date"].min())]
+    return train, test
+
+
 def run_example() -> dict:
     bars = pd.read_csv(EXAMPLE_PATH, parse_dates=["date"])
     missing = REQUIRED_COLUMNS.difference(bars.columns)
@@ -32,15 +43,10 @@ def run_example() -> dict:
 
     price = bars.pivot(index="date", columns="ticker", values="close")
     volume = bars.pivot(index="date", columns="ticker", values="volume")
-    dataset = build_research_dataset(
-        price,
-        volume,
-        load_config(PROJECT_ROOT / "configs/research.toml"),
-    )
+    config = load_config(PROJECT_ROOT / "configs/research.toml")
+    dataset = build_research_dataset(price, volume, config)
     frame = dataset.frame.sort_values("date").copy()
-    split_date = frame["date"].quantile(0.70)
-    train = frame[frame["date"].le(split_date)]
-    test = frame[frame["date"].gt(split_date)]
+    train, test = split_example(frame, price.index, config["target"]["horizon_days"])
     for name, sample in {"training": train, "test": test}.items():
         if len(sample) < 20 or sample["target"].nunique() != 2:
             raise RuntimeError(f"Synthetic {name} sample does not exercise both target classes")
@@ -70,6 +76,7 @@ def run_example() -> dict:
         "securities": int(bars["ticker"].nunique()),
         "eligible_observations": len(frame),
         "training_observations": len(train),
+        "purged_observations": len(frame) - len(train) - len(test),
         "test_observations": len(test),
         "test_events": int(test["target"].sum()),
         "test_prevalence": prevalence,
