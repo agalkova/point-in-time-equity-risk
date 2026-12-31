@@ -77,15 +77,12 @@ def load_tables(*, rebuild: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
             )
         )
         yearly = pd.read_csv(TABLES / spec["annual"])
-        annual.append(
-            pd.DataFrame(
-                {
-                    "universe": universe,
-                    "year": yearly["year"],
-                    "mean_daily_rank_ic": yearly["mean_daily_rank_ic"],
-                }
-            )
-        )
+        columns = ["year", "mean_daily_rank_ic"]
+        if "cutoff_date" in yearly:
+            columns.append("cutoff_date")
+        summary = yearly[columns].copy()
+        summary.insert(0, "universe", universe)
+        annual.append(summary)
     deciles_frame, annual_frame = pd.concat(deciles), pd.concat(annual)
     data.mkdir(parents=True, exist_ok=True)
     deciles_frame.to_csv(decile_path, index=False)
@@ -168,9 +165,7 @@ def decile_figure(deciles: pd.DataFrame, narrow: bool, out: Path = OUT) -> None:
     )
 
 
-def annual_figure(
-    annual: pd.DataFrame, narrow: bool, out: Path = OUT, last_date: str = "Aug 4"
-) -> None:
+def annual_figure(annual: pd.DataFrame, narrow: bool, out: Path = OUT) -> None:
     fig = fs.new_figure(4.0, 4.8)
     axis = fig.add_axes(
         [
@@ -191,12 +186,14 @@ def annual_figure(
         xs = np.arange(len(years)) + (k - 0.5) * (bar + 0.03)
         axis.bar(xs, part.to_numpy(), width=bar, color=spec["color"], label=universe, zorder=2)
     axis.axhline(0, color=fs.SPINE, lw=0.8)
-    axis.set_xticks(
-        range(len(years)),
-        [str(y) if y != years[-1] else f"{y}*" for y in years]
-        if not narrow
-        else [f"'{str(y)[2:]}" + ("*" if y == years[-1] else "") for y in years],
-    )
+    labels = [f"'{str(y)[2:]}" if narrow else str(y) for y in years]
+    if "cutoff_date" in annual:
+        latest = annual.loc[annual["year"].eq(years[-1])]
+        dates = pd.to_datetime(latest["cutoff_date"], format="%Y-%m-%d", errors="coerce")
+        if dates.notna().all() and dates.nunique() == 1 and dates.iloc[0].year == years[-1]:
+            labels[-1] += "*"
+            axis.set_xlabel(f"*Through {dates.iloc[0].date()}")
+    axis.set_xticks(range(len(years)), labels)
     axis.tick_params(axis="x", length=0)
     axis.set_ylabel("Mean daily rank IC")
     if narrow:
@@ -209,7 +206,7 @@ def annual_figure(
         "Ranking quality by year",
         None
         if narrow
-        else f"Mean daily Spearman correlation between risk score and forward loss · *2026 through {last_date}",
+        else "Mean daily Spearman correlation between risk score and forward loss",
         narrow,
     )
     fs.source(fig, "docs/figures/data/annual_rank_ic.csv", narrow)

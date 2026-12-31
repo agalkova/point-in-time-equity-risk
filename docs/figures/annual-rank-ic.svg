@@ -74,7 +74,7 @@ z
     <g id="xtick_7">
      <g id="line2d_7"/>
      <g id="text_7">
-      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6b7b87" x="493.193182" y="230.195046" transform="rotate(-0 493.193182 230.195046)">2026*</text>
+      <text style="font-size: 9.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #6b7b87" x="493.193182" y="230.195046" transform="rotate(-0 493.193182 230.195046)">2026</text>
      </g>
     </g>
    </g>
@@ -319,7 +319,7 @@ z
    <text style="font-weight: 700; font-size: 12.5px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1d2b36" x="19.425" y="37.998047" transform="rotate(-0 19.425 37.998047)">Ranking quality by year</text>
   </g>
   <g id="text_20">
-   <text style="font-size: 10px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6b7b87" x="19.425" y="55.598437" transform="rotate(-0 19.425 55.598437)">Mean daily Spearman correlation between risk score and forward loss · *2026 through Aug 4</text>
+   <text style="font-size: 10px; font-family: Tahoma, Verdana, 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6b7b87" x="19.425" y="55.598437" transform="rotate(-0 19.425 55.598437)">Mean daily Spearman correlation between risk score and forward loss</text>
   </g>
   <g id="text_21">
    <text style="font-size: 8.5px; font-family: Consolas, Menlo, 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #6b7b87" x="19.425" y="247.203462" transform="rotate(-0 19.425 247.203462)">docs/figures/data/annual_rank_ic.csv</text>

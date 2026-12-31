@@ -9,6 +9,35 @@ from scripts import make_figures as figures
 
 
 class FigureTests(unittest.TestCase):
+    def test_annual_footnote_requires_a_shared_cutoff_in_the_last_year(self):
+        annual = pd.DataFrame(
+            {
+                "universe": ["S&P 500", "S&P 400"],
+                "year": [2027, 2027],
+                "mean_daily_rank_ic": [0.1, 0.2],
+            }
+        )
+        for cutoffs, marked in [
+            (None, False),
+            (["2027-06-15", None], False),
+            (["2027-06-15", "2027-06-16"], False),
+            (["2026-08-04"] * 2, False),
+            (["2027-06-15"] * 2, True),
+        ]:
+            table = annual if cutoffs is None else annual.assign(cutoff_date=cutoffs)
+            for narrow in (False, True):
+                with (
+                    self.subTest(cutoffs=cutoffs, narrow=narrow),
+                    patch.object(figures.fs, "save") as save,
+                ):
+                    figures.annual_figure(table, narrow=narrow)
+                    fig = save.call_args.args[0]
+                    self.addCleanup(figures.plt.close, fig)
+                    axis = fig.axes[0]
+                    self.assertEqual(axis.get_xticklabels()[-1].get_text().endswith("*"), marked)
+                    self.assertEqual(axis.get_xlabel(), "*Through 2027-06-15" if marked else "")
+                    self.assertFalse(any("2026" in text.get_text() for text in fig.texts))
+
     def test_redraw_uses_published_tables_even_with_local_outputs(self):
         with TemporaryDirectory() as tmp, patch.object(figures, "TABLES", Path(tmp)):
             for spec in figures.UNIVERSES.values():
